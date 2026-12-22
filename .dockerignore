@@ -1,0 +1,15 @@
+*
+!app/
+!bootstrap/
+bootstrap/cache/*.php
+!config/
+!database/
+database/*.sqlite*
+!public/
+public/storage
+public/hot
+!resources/
+!routes/
+!artisan
+!composer.json
+!composer.lock
