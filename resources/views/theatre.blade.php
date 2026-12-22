@@ -4,6 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') — Театр СНАМи</title>
+    <link rel="icon" href="{{ asset('assets/seal.svg') }}">
+    <script>
+        try {
+            if (localStorage.getItem('snami-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+        } catch {}
+    </script>
     <link rel="preload" href="{{ asset('assets/fonts/aubrey.ttf') }}" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     <script defer src="{{ asset('js/theatre.js') }}"></script>
@@ -14,13 +20,20 @@
 @endphp
 <header>
     <div class="wrap bar">
-        <a class="logo" href="/">Театр СНАМи</a>
+        <a class="logo" href="/"><img width="48" height="48" src="{{ asset('assets/seal.svg') }}" alt="">Театр СНАМи</a>
+        <button type="button" class="theme" aria-label="Тёмная тема" aria-pressed="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+                <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>
+            </svg>
+        </button>
         <button class="burger" aria-controls="menu" aria-expanded="false">Меню</button>
         <nav id="menu" aria-label="Основное меню">
             @foreach($links as $path => $label)
                 <a href="/{{ $path }}" @if(request()->is($path, $path.'/*')) aria-current="page" @endif>{{ $label }}</a>
             @endforeach
         </nav>
+        <a class="header-link btn" href="/afisha">Выбрать дату</a>
     </div>
 </header>
 <main>
@@ -29,7 +42,7 @@
 <footer>
     <div class="wrap">
         <div class="g">
-            <a class="logo" href="/">Театр СНАМи</a>
+            <a class="logo" href="/"><img width="48" height="48" src="{{ asset('assets/seal.svg') }}" alt="">Театр СНАМи</a>
             <nav aria-label="Разделы сайта">
                 @foreach($links as $path => $label)
                     <a href="/{{ $path }}">{{ $label }}</a>

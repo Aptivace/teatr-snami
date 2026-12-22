@@ -5,7 +5,6 @@
     <section class="sec">
         <div class="wrap">
             <h1>Состав</h1>
-            <p class="lead">Актёры, режиссёры и команда, которая делает спектакли.</p>
             <div class="grid people">
                 @forelse($members as $member)
                     <article class="person" data-member="m{{ $member->id }}" tabindex="0" role="button"
@@ -14,7 +13,7 @@
                         <h3>{{ $member->name }}</h3><span class="mut">{{ $member->role }}</span>
                     </article>
                 @empty
-                    <p class="mut">Состав пока не опубликован.</p>
+                    <p class="mut">Список участников пока не опубликован.</p>
                 @endforelse
             </div>
             @foreach($members as $member)

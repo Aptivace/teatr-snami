@@ -4,8 +4,7 @@
 @section('content')
     <section class="sec">
         <div class="wrap">
-            <h1>Отзывы</h1>
-            <p class="lead">Что говорят зрители о наших спектаклях.</p>
+            <h1>Отзывы зрителей</h1>
             <div class="split">
                 <div>
                     @forelse($reviews as $review)
@@ -16,7 +15,7 @@
                             </figcaption>
                         </figure>
                     @empty
-                    <p class="mut">Здесь появятся первые отзывы зрителей.</p>
+                    <p class="mut">Если вы уже были на спектакле, расскажите, что запомнилось.</p>
                 @endforelse
                 </div>
                 <form class="quote" method="POST" action="/reviews">
@@ -31,7 +30,7 @@
                     <p class="mut">Отзыв появится на сайте после проверки.</p>
                     <label for="n">Ваше имя</label><input id="n" name="username" required value="{{ old('username') }}">
                     <label for="p">Спектакль</label><select id="p" name="spectacle_id" required>
-                        <option value="">Не выбран</option>
+                        <option value="">Выберите спектакль</option>
                         @foreach($repertuar as $play)
                             <option value="{{$play->id}}" @selected(old('spectacle_id') == $play->id)>{{$play->name}}</option>
                         @endforeach

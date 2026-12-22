@@ -10,6 +10,7 @@
             </div>
             @endif
             <div>
+                <p class="play-date">{{ $afisha->date->locale('ru')->isoFormat('D MMMM YYYY') }} · {{ $afisha->time }}</p>
                 <h1>
                     {{ $afisha->spectacle->name ?? 'Название спектакля' }}
                 </h1>
@@ -19,7 +20,7 @@
                     <div><span>Длительность</span>{{ $afisha->spectacle->duration_text}}</div>
                     <div><span>Возраст</span>{{ $afisha->spectacle->age }}+</div>
                     <div><span>Город</span>{{ $afisha->city }}</div>
-                    <div><span>Дата и время</span>{{ $afisha->date->locale('ru')->translatedFormat('d F, l') }}, {{ $afisha->time }}</div>
+                    <div><span>День недели</span>{{ $afisha->date->locale('ru')->isoFormat('dddd') }}</div>
                 </div>
                 <div class="desc">
                     {{ App\Support\Text::rich($afisha->desc ?? $afisha->spectacle->desc) }}
@@ -31,6 +32,7 @@
                     @if($afisha->spectacle)
                         <a class="ghost" href="{{ "/repertuar/{$afisha->spectacle->id}" }}">О спектакле</a>
                     @endif
+                    <button class="print-show ghost" type="button">Печать афиши</button>
                 </div>
             </div>
         </div>
@@ -52,4 +54,14 @@
             </div>
         </section>
     @endif
+    <section class="print-poster">
+        <img class="print-logo" src="{{ asset('assets/signature.svg') }}" alt="Театр СНАМи">
+        @if($art = $afisha->spectacle->images[1] ?? $afisha->spectacle->images[0] ?? null)
+            <img class="print-art" src="{{ asset('storage/'.$art) }}" alt="">
+        @endif
+        <h2>{{ $afisha->spectacle->name }}</h2>
+        <p>{{ $afisha->spectacle->genre }} · {{ $afisha->spectacle->age }}+</p>
+        <strong>{{ $afisha->date->locale('ru')->isoFormat('D MMMM YYYY') }} · {{ $afisha->time }}</strong>
+        <p>{{ $afisha->city }} · {{ $afisha->address }}</p>
+    </section>
 @endsection

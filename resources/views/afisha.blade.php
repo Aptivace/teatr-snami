@@ -21,27 +21,30 @@
                 @endif
             </div>
             @forelse($pending_afishes as $afisha)
-                <a class="date" href="{{ "/afisha/$afisha->id" }}">
+                <a class="date listing" href="{{ "/afisha/$afisha->id" }}">
                     <div class="d">
                         {{ \Carbon\Carbon::parse($afisha->date)->locale('ru')->translatedFormat('d M') }}
                     </div>
+                    @if($image = $afisha->spectacle->images[1] ?? $afisha->spectacle->images[0] ?? null)
+                        <img class="thumb" src="{{ asset('storage/'.$image) }}" loading="lazy" alt="">
+                    @endif
                     <div class="i">
                         <b>{{ $afisha->spectacle->name }}</b>
                         <span class="mut">
-                            {{ \Carbon\Carbon::parse($afisha->date)->locale('ru')->translatedFormat('l') }}, {{ $afisha->time }} · {{ $afisha->city }} · {{ $afisha->price > 0 ? "от {$afisha->price} ₽" : 'вход свободный' }}
+                            {{ \Carbon\Carbon::parse($afisha->date)->locale('ru')->translatedFormat('l') }}, {{ $afisha->time }} · {{ $afisha->city }}, {{ $afisha->address }} · {{ $afisha->price > 0 ? "от {$afisha->price} ₽" : 'вход свободный' }}
                         </span>
                     </div>
                     <span class="btn">Подробнее</span>
                 </a>
             @empty
-                <p>На ближайшее время афиш нет.</p>
+                <p>На эти даты показов нет.</p>
             @endforelse
         </div>
     </section>
     <section class="sec alt">
         <div class="wrap">
             <div class="sec-h">
-                <h2>Недавние события</h2>
+                <h2>Прошедшие показы</h2>
                 <a href="/reviews">Отзывы зрителей</a>
             </div>
             <div class="grid">

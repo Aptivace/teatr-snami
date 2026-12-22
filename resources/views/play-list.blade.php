@@ -7,7 +7,7 @@
             <div class="b">
                 <span class="tag">{{ $play->genre }} · {{ $play->age }}+</span>
                 <h3>{{ $play->name }}</h3>
-                <span>Режиссёр — {{ $play->director }}</span>
+                <span class="director">Режиссёр — {{ $play->director }}</span>
                 <span class="mut">{{ $play->short_desc }}</span>
             </div>
         </a>
