@@ -13,3 +13,4 @@ public/hot
 !artisan
 !composer.json
 !composer.lock
+!docker/nginx.conf

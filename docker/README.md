@@ -39,12 +39,13 @@ openssl rand -hex 24
 
 ```bash
 docker compose up -d --build
-docker compose ps -a
+docker compose exec php php artisan migrate
+docker compose ps
 ```
 
-Контейнер `migrate` запускает миграции перед стартом PHP-FPM. Состояние `Exited (0)` для него означает успех. Для диагностики выполните `docker compose logs migrate`.
+Миграции выполняются только вручную. В production Laravel запрашивает подтверждение. До первой миграции таблицы отсутствуют и страницы могут возвращать HTTP 500.
 
-База MariaDB и PHP-FPM доступны только внутри сети Compose. Laravel автоматически применяет миграции. Сначала база пустая, учётная запись администратора не создаётся. Не запускайте стандартный DatabaseSeeder на сервере, в нём задан предсказуемый пароль.
+База MariaDB и PHP-FPM доступны только внутри сети Compose. Сначала база пустая, учётная запись администратора не создаётся. Не запускайте стандартный DatabaseSeeder на сервере, в нём задан предсказуемый пароль.
 
 ## Первый администратор
 
@@ -67,6 +68,7 @@ App\Models\User::create(['name' => 'Администратор', 'email' => 'adm
 ```sh
 git pull --ff-only
 docker compose up -d --build
+docker compose exec php php artisan migrate
 docker compose ps
 docker compose logs --tail=60 php web
 ```

@@ -10,6 +10,7 @@ COPY . .
 RUN mkdir -p bootstrap/cache \
     && mkdir -p storage/app/public storage/framework/views storage/framework/sessions storage/framework/cache/data storage/logs \
     && composer dump-autoload --no-dev --optimize --no-interaction \
+    && chmod -R a+rX app bootstrap config database public resources routes artisan \
     && chown -R www-data:www-data storage bootstrap/cache
 USER www-data
 CMD ["php-fpm"]
