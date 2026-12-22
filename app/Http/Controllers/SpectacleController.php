@@ -109,7 +109,7 @@ class SpectacleController extends Controller
     {
         $actors = $play->members;
         $rewards = $play->rewards;
-        $afishes = $play->afishes()->where(['status' => 'active'])->get();
+        $afishes = $play->afishes()->where(['status' => 'active'])->orderBy('date')->orderBy('time')->get();
 
         return view('repertoire-item', compact('play', 'actors', 'rewards', 'afishes'));
     }

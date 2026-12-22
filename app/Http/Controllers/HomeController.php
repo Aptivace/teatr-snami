@@ -13,13 +13,13 @@ class HomeController extends Controller
     //
     public function index()
     {
-        $afishes = Afisha::query()->where(['status' => 'active'])->get();
+        $afishes = Afisha::query()->where(['status' => 'active'])->orderBy('date')->orderBy('time')->get();
 
         $repertuar = Spectacle::all();
 
 
         $rewards = Reward::all();
-        $reviews = Reviews::query()->where(['status' => 'accepted'])->limit(3)->get();
+        $reviews = Reviews::query()->where(['status' => 'approved'])->limit(3)->get();
 
         return view('index', compact('afishes', 'repertuar', 'rewards', 'reviews'));
     }

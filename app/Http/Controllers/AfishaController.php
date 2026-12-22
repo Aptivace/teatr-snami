@@ -20,7 +20,7 @@ class AfishaController extends Controller
             $query->whereMonth('date', $request->month);
         }
 
-        $pending_afishes = $query->get();
+        $pending_afishes = $query->orderBy('date')->orderBy('time')->get();
 
         $expired_afishes = Afisha::query()->where("status", "completed")->get();
 
