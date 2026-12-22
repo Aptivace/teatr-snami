@@ -33,18 +33,22 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     });
 }
 
-const theme = document.querySelector('.theme');
-const root = document.documentElement;
-function reflectTheme() {
-    const dark = root.dataset.theme === 'dark';
-    theme.setAttribute('aria-pressed', String(dark));
-    theme.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+const theme = document.querySelector('.theme select');
+function syncTheme(mode) {
+    applyTheme(mode);
+    theme.value = document.documentElement.dataset.themeMode;
+    theme.title = 'Тема оформления — ' + theme.selectedOptions[0].text;
 }
-reflectTheme();
-theme.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    reflectTheme();
-    try { localStorage.setItem('snami-theme', root.dataset.theme); } catch {}
+syncTheme(document.documentElement.dataset.themeMode);
+theme.addEventListener('change', () => {
+    syncTheme(theme.value);
+    try { localStorage.setItem('snami-theme', theme.value); } catch {}
+});
+systemTheme.addEventListener('change', () => {
+    if (theme.value === 'system') syncTheme('system');
+});
+window.addEventListener('storage', event => {
+    if (event.key === 'snami-theme' || event.key === null) syncTheme(event.newValue);
 });
 
 document.querySelector('.print-show')?.addEventListener('click', () => window.print());
