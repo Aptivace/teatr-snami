@@ -55,13 +55,9 @@ header { position: relative; z-index: 3; border-bottom: 1px solid var(--line) }
 .bar { min-height: 84px; gap: 20px }
 .logo { display: flex; align-items: center; gap: 12px; font-size: 30px }
 [data-theme=dark] .logo img { background: #fffcf5; border-radius: 50%; padding: 4px }
-.burger,.theme svg > * { display: none }
-[data-theme-mode=system] .monitor,
-[data-theme-mode=light] .sun,
-[data-theme-mode=dark] .moon { display: block }
-.theme { position: relative; flex: 0 0 44px; height: 44px; display: grid; place-items: center }
-.theme select { position: absolute; inset: 0; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer }
-.theme:focus-within { outline: 2px solid var(--accent); outline-offset: 2px }
+.burger,.sun,[data-theme=dark] .moon { display: none }
+[data-theme=dark] .sun { display: block }
+.theme { width: 44px; height: 44px; display: grid; place-items: center }
 .theme:hover { color: var(--accent); background: var(--panel); border-radius: 50% }
 #menu { order: -1; margin-inline: auto }
 .bar .logo { order: -2 }
