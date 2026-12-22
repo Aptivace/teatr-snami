@@ -4,21 +4,21 @@
     font-display: swap;
 }
 :root {
-    color-scheme: dark;
-    --stage: #100f0e;
-    --panel: #191714;
-    --paper: #fff3df;
-    --muted: #c4bcb1;
-    --gold: #f2bc78;
-    --line: #ffffff24;
+    color-scheme: light;
+    --paper-bg: #faf6ec;
+    --panel: #f2ecdf;
+    --ink: #231f1b;
+    --muted: #5e564d;
+    --accent: #b72d20;
+    --line: #38261530;
     --display: Aubrey, Georgia, serif;
     --ease: cubic-bezier(.2,.7,.25,1);
 }
 * { box-sizing: border-box }
 body {
     margin: 0;
-    background: var(--stage);
-    color: var(--paper);
+    background: var(--paper-bg);
+    color: var(--ink);
     font: 16px/1.6 Arial, sans-serif;
     overflow-wrap: anywhere;
 }
@@ -33,16 +33,16 @@ button,input,textarea,select { color: inherit; font: inherit }
 a,button,summary { cursor: pointer; transition: color .2s, background-color .2s, border-color .2s }
 button { padding: 0; border: 0; background: none }
 a { color: inherit; text-decoration: none }
-a:hover,summary:hover,[aria-current],.on,.tag,.d { color: var(--gold) }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px }
-::selection { background: var(--gold); color: var(--stage) }
+a:hover,summary:hover,[aria-current],.on,.tag,.d { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+::selection { background: var(--accent); color: var(--paper-bg) }
 header { position: relative; z-index: 3; border-bottom: 1px solid var(--line) }
 .bar,.acts,.sec-h,nav,.chips { display: flex; align-items: center; gap: 32px }
 .bar,.sec-h { justify-content: space-between }
 .bar { min-height: 80px }
 .logo { display: flex; align-items: center; gap: 12px; font-size: 32px }
 .logo::before {
-    content: ''; width: 28px; height: 32px; background: var(--gold);
+    content: ''; width: 28px; height: 32px; background: var(--accent);
     clip-path: polygon(0 0,45% 0,38% 60%,8% 100%,0 100%,0 0,100% 0,100% 100%,92% 100%,62% 60%,55% 0);
 }
 .burger { display: none }
@@ -55,10 +55,10 @@ a:is(:hover,:focus-visible,[aria-current])::before { transform: scaleX(1) }
 .acts,.chips { flex-wrap: wrap }
 .btn,.ghost,.sec-h a { display: inline-flex; gap: 12px; align-items: center }
 .btn {
-    background: var(--gold); color: var(--stage); padding: 12px 24px;
+    background: var(--accent); color: var(--paper-bg); padding: 12px 24px;
     min-height: 52px; border-radius: 6px; justify-content: center;
 }
-.btn:hover,.date:hover .btn { background: var(--paper); color: var(--stage) }
+.btn:hover,.date:hover .btn { background: var(--ink); color: var(--paper-bg) }
 .btn:active { transform: translateY(1px) }
 .ghost::after,.sec-h a::after,.intro .btn::after {
     content: ''; width: 18px; height: 18px; background: currentColor;
@@ -72,14 +72,17 @@ a:hover::after { transform: translateX(4px) }
 .intro { position: relative; z-index: 1; padding-block: 64px }
 .intro h1 { font-size: min(13.6vw,204px); line-height: 1; margin: 0 0 20px -.035em }
 .intro p,.lead { color: var(--muted); font-size: clamp(18px,1.5vw,24px); margin-bottom: 32px; max-width: 56ch }
-.stage { position: absolute; width: 62%; top: 0; right: -6%; height: 100%; pointer-events: none }
-.light { width: 100%; height: 100% }
-.actors { position: absolute; width: 55%; left: 22.5%; bottom: 18%; filter: brightness(.16) }
+.stage { position: absolute; width: 52%; aspect-ratio: 1; right: -2%; top: 50%; transform: translateY(-50%); pointer-events: none }
+.stage::before {
+    content: ""; position: absolute; width: 66%; aspect-ratio: 1; top: 47%; left: 50%;
+    translate: -50% -50%; border-radius: 50%; background: #e4432f;
+}
+.actors { position: absolute; width: 80%; left: 10%; bottom: 10%; filter: brightness(.39) saturate(.5) }
 .sec { padding-block: clamp(48px,5vw,80px); border-top: 1px solid var(--line) }
 main > .sec:first-child { border: 0 }
 .alt { background: var(--panel) }
 .sec-h,:not(.sec-h) > h2,.chips { margin-bottom: 32px }
-.sec-h a { color: var(--gold); flex-shrink: 0 }
+.sec-h a { color: var(--accent); flex-shrink: 0 }
 .split,.grid,.gallery,.g { display: grid; align-items: start; gap: 40px 32px }
 .split { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6% }
 .grid,.gallery,.g { grid-template-columns: repeat(3,minmax(0,1fr)) }
@@ -87,14 +90,14 @@ main > .sec:first-child { border: 0 }
 .chips { gap: 12px }
 .chips:empty { display: none }
 .chip { padding: 8px 16px; border: 1px solid var(--line); border-radius: 6px }
-.chip.on,.chip:hover { border-color: var(--gold) }
+.chip.on,.chip:hover { border-color: var(--accent) }
 .date,.award,.facts div,figure { border-top: 1px solid var(--line); padding-block: 24px }
 .date { display: flex; gap: 24px; align-items: center; font-variant-numeric: tabular-nums }
 .d { font-size: clamp(28px,3vw,48px); min-width: 3.6em }
 .i { display: grid; gap: 8px; flex: 1 }
-.date .btn { background: transparent; border: 1px solid #fff3df70; color: var(--paper) }
+.date .btn { background: transparent; border: 1px solid #63594d8c; color: var(--ink) }
 .mut,.facts span,small { color: var(--muted); display: block }
-.ph,.gallery-item { overflow: hidden; background: #26221d }
+.ph,.gallery-item { overflow: hidden; background: #e7dece }
 .ph img,.gallery-item img { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: transform .6s var(--ease) }
 .split > .ph img { object-fit: contain; aspect-ratio: auto }
 .w img,.gallery-item img { aspect-ratio: 3/2 }
@@ -103,7 +106,7 @@ main > .sec:first-child { border: 0 }
 .tag { display: block; margin-bottom: 8px }
 .person h3 { margin-top: 16px; font-size: 28px }
 [data-member] { cursor: pointer }
-[data-member]:hover h3 { color: var(--gold) }
+[data-member]:hover h3 { color: var(--accent) }
 .split h1 { font-size: clamp(40px,4.6vw,72px) }
 .split > :only-child { grid-column: 1 / -1 }
 #dates { scroll-margin-top: 32px }
@@ -112,18 +115,18 @@ main > .sec:first-child { border: 0 }
 .facts div { padding-block: 12px }
 .desc { margin-block: 24px; font-size: 18px }
 .desc p + p { margin-top: 16px }
-.poem { margin: 24px 0; padding-left: 20px; border-left: 2px solid var(--gold) }
+.poem { margin: 24px 0; padding-left: 20px; border-left: 2px solid var(--accent) }
 figure p { font: 24px/1.42 Georgia,serif; white-space: pre-line }
-figure p::before { content: '«'; color: var(--gold) }
-figure p::after { content: '»'; color: var(--gold) }
+figure p::before { content: '«'; color: var(--accent) }
+figure p::after { content: '»'; color: var(--accent) }
 figcaption { margin-top: 16px }
 figcaption a { text-decoration: underline }
 form { background: var(--panel); padding: clamp(20px,3vw,48px); border-radius: 12px }
 form p { margin-top: 8px }
 label { display: block; margin-top: 20px }
 input,select,textarea {
-    display: block; width: 100%; padding: 12px; background: var(--stage);
-    margin-top: 8px; border: 1px solid #fff3df55; border-radius: 6px;
+    display: block; width: 100%; padding: 12px; background: var(--paper-bg);
+    margin-top: 8px; border: 1px solid #63594da6; border-radius: 6px;
 }
 textarea { resize: vertical; margin-bottom: 24px }
 footer { border-top: 1px solid var(--line); padding-block: 48px }
@@ -138,19 +141,23 @@ body:has(dialog[open]) { overflow: hidden }
 .mdlg img { width: 100%; max-height: 80vh; object-fit: cover }
 .mdlg-body { padding: 56px 32px 32px }
 .mdlg h2 { font-size: 40px; margin-bottom: 12px }
-.lightbox { width: 96vw; max-width: none; background: transparent }
+.lightbox { color: #faf6ec; width: 96vw; max-width: none; background: transparent }
 .lightbox[open] { display: grid; place-items: center }
 .lightbox img { max-height: 76dvh; max-width: 84vw }
-dialog button { position: absolute; background: var(--stage); width: 44px; height: 44px; font-size: 24px; z-index: 1 }
-dialog button:hover { color: var(--gold) }
+dialog button { color: var(--ink); position: absolute; background: var(--paper-bg); width: 44px; height: 44px; font-size: 24px; z-index: 1 }
+dialog button:hover { color: var(--accent) }
 .lb-close,.mdlg-close { right: 8px; top: 8px }
 .lb-prev { left: 8px }
 .lb-next { right: 8px }
 .lb-count { padding: 12px }
+.date:hover .d { color: var(--ink) }
+.date:hover .i b { color: var(--accent) }
+.date:hover .btn { border-color: var(--ink) }
 @media (max-width: 1000px) {
     .wrap { width: 92% }
     .acts { gap: 16px }
     .intro p { font-size: 16px }
+    .intro .acts { font-size: 15px }
     .grid:not(.people),.gallery { grid-template-columns: repeat(2,minmax(0,1fr)) }
     .split { gap: 32px }
     .split .date { flex-wrap: wrap }
@@ -171,7 +178,7 @@ dialog button:hover { color: var(--gold) }
     .intro { padding: 40px 0 0; width: 100% }
     .intro h1 { font-size: min(24vw,136px); margin-bottom: 16px }
     .intro p { margin-bottom: 24px }
-    .stage { position: relative; width: min(124%,600px); aspect-ratio: 9/8; align-self: center; right: auto; margin: -20px 0 -12px; mask-image: linear-gradient(transparent,#000 30%) }
+    .stage { position: relative; transform: none; top: auto; width: min(112%,520px); aspect-ratio: 1; align-self: center; right: auto; margin: 0 0 -8px }
     .intro .btn { padding-inline: 16px; gap: 8px }
     .intro .acts { font-size: 15px; gap: 8px 16px }
     .intro .btn::after { display: none }
@@ -192,13 +199,13 @@ dialog button:hover { color: var(--gold) }
 }
 @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth }
-    .light { animation: light-up 1.4s var(--ease); transform-origin: 66% 0 }
+    .stage::before { animation: opening 1.1s var(--ease) }
     .intro,.enter,dialog[open],.burger[aria-expanded=true] + #menu,details[open] .award { animation: arrival .56s var(--ease) }
     .ph.enter,.gallery-item.enter { animation: reveal .72s var(--ease) }
 }
-@keyframes light-up {
-    from { opacity: .1; transform: scaleX(.3) rotate(-8deg) }
-    to { opacity: 1; transform: none }
+@keyframes opening {
+    from { clip-path: circle(0% at 50% 70%) }
+    to { clip-path: circle(72% at 50% 50%) }
 }
 @keyframes arrival {
     from { opacity: .45; transform: translateY(12px) }

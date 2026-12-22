@@ -13,7 +13,6 @@
                 </div>
             </div>
             <div class="stage" aria-hidden="true">
-                <img class="light" src="{{ asset('assets/light.svg') }}" alt="">
                 <img class="actors" src="{{ asset('assets/silueti.png') }}" alt="">
             </div>
         </div>
