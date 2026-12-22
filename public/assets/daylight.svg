@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -400 1500 1500">
+    <defs>
+        <filter id="diffusion" x="-35%" y="-30%" width="170%" height="160%">
+            <feGaussianBlur stdDeviation="30"/>
+        </filter>
+        <filter id="soft" x="-30%" y="-100%" width="160%" height="300%">
+            <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <filter id="contact" x="-20%" y="-100%" width="140%" height="300%">
+            <feGaussianBlur stdDeviation="3"/>
+        </filter>
+        <radialGradient id="wash">
+            <stop stop-color="#ba9366" stop-opacity=".48"/>
+            <stop offset="1" stop-color="#b78e58" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="light" x1="0" x2="0" y2="1">
+            <stop stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".36" stop-color="#fffef7" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#fffdf3"/>
+        </linearGradient>
+        <linearGradient id="shade" x1="0" x2=".22" y2="1">
+            <stop stop-color="#413324" stop-opacity=".4"/>
+            <stop offset="1" stop-color="#413324" stop-opacity="0"/>
+        </linearGradient>
+    </defs>
+    <ellipse cx="535" cy="485" rx="705" ry="600" fill="url(#wash)"/>
+    <g filter="url(#diffusion)">
+        <path d="M715 -360H1030L889 810H65Z" fill="url(#light)"/>
+        <ellipse cx="458" cy="819" rx="510" ry="64" fill="#fffdf6"/>
+    </g>
+    <g filter="url(#soft)">
+        <path fill="url(#shade)" d="M197 810L352 792L426 858L569 831L793 813Q647 924 518 913L466 895Q340 969 241 948L267 917Q172 943 60 907Z"/>
+        <ellipse cx="487" cy="811" rx="348" ry="18" fill="#584936" opacity=".19"/>
+    </g>
+    <g fill="#382716" opacity=".52" filter="url(#contact)">
+        <ellipse cx="398" cy="867" rx="54" ry="5"/>
+        <ellipse cx="611" cy="835" rx="89" ry="6"/>
+        <ellipse cx="333" cy="795" rx="61" ry="5"/>
+        <path d="M203 815l-73 16 24 2 56-17M791 821l-76 21 25-2 62-18M832 775l-66 16 14 2 58-18M179 764l-67 16 16 1 57-16"/>
+    </g>
+</svg>
