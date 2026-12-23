@@ -50,9 +50,9 @@
             <div class="grid">
                 @forelse($expired_afishes as $expired)
                     <a class="card past" href="{{ "/afisha/$expired->id" }}">
-                        @if(!empty($expired->spectacle->images[0]))
+                        @if($image = $expired->spectacle->images[1] ?? $expired->spectacle->images[0] ?? null)
                         <div class="ph w">
-                            <img src="{{asset('storage/' . $expired->spectacle->images[0])}}"
+                            <img src="{{asset('storage/' . $image)}}"
                                  alt="{{$expired->spectacle->name}}">
                         </div>
                         @endif
