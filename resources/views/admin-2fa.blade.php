@@ -11,20 +11,18 @@
 </head>
 <body>
 <div class="login">
-    <form class="panel" method="post" action="/admin/2fa">
+    <form novalidate class="panel" method="post" action="/admin/2fa">
         @csrf
 
         <h1>Подтверждение входа</h1><br>
-        <p style="margin:0 0 18px;color:var(--mut)">Введи шестизначный код из приложения-аутентификатора.</p>
+        @include('admin.feedback')
+        <p style="margin:0 0 18px;color:var(--mut)">Введите шестизначный код из приложения-аутентификатора.</p>
 
         <label for="c">Код</label>
         <input id="c" type="text" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
                autocomplete="one-time-code" placeholder="000000" required autofocus
                style="font-size:1.3rem;letter-spacing:.35em;text-indent:.35em;text-align:center">
 
-        @error('code')
-        <div style="margin-bottom:14px"><span class="b bad">{{$message}}</span></div>
-        @enderror
 
         <button class="btn" style="width:100%" type="submit">Войти</button>
         <p style="margin:16px 0 0;text-align:center"><small><a href="/admin">Вернуться ко входу</a></small></p>

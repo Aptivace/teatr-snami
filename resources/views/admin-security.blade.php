@@ -14,19 +14,21 @@
     <div class="panel">
         @if ($enabled)
             <h1>Двухфакторная защита</h1><br>
+            @include('admin.feedback')
             <p style="margin:0 0 18px">
                 <span class="b ok">Включена</span>
             </p>
             <p style="margin:0 0 18px;color:var(--mut)">При входе потребуется код из приложения-аутентификатора.</p>
             <a class="btn" style="width:100%;display:block;text-align:center" href="/admin">В админ-панель</a>
         @else
-            <form method="post" action="/admin/security">
+            <form novalidate method="post" action="/admin/security">
                 @csrf
 
                 <h1>Включение 2FA</h1><br>
+                @include('admin.feedback')
                 <p style="margin:0 0 18px;color:var(--mut)">
-                    Отсканируй QR-код в приложении (Aegis, 2FAS, Google Authenticator),
-                    затем введи код, который оно покажет.
+                    Отсканируйте QR-код в приложении (Aegis, 2FAS, Google Authenticator),
+                    затем введите код, который оно покажет.
                 </p>
 
                 <div style="display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:14px;background:#fff">
@@ -34,7 +36,7 @@
                 </div>
 
                 <p style="margin:0 0 18px;text-align:center">
-                    <small>Или введи ключ вручную:</small><br>
+                    <small>Или введите ключ вручную</small><br>
                     <code style="display:inline-block;margin-top:6px;padding:4px 8px;background:#faf7f4;border:1px solid var(--line);border-radius:6px;word-break:break-all;user-select:all">{{ $secret }}</code>
                 </p>
 
@@ -43,9 +45,6 @@
                        autocomplete="one-time-code" placeholder="000000" required
                        style="font-size:1.3rem;letter-spacing:.35em;text-indent:.35em;text-align:center">
 
-                @error('code')
-                <div style="margin-bottom:14px"><span class="b bad">{{$message}}</span></div>
-                @enderror
 
                 <button class="btn" style="width:100%" type="submit">Включить</button>
             </form>

@@ -29,16 +29,11 @@
             <a class="btn g" href="/admin/rewards">К списку</a>
         </div>
 
-        {{-- Вывод ошибок валидации --}}
-        @if ($errors->any())
-            <div style="padding: 10px; background: #f8d7da; color: #721c24; margin-bottom: 20px; border-radius: 4px;">
-                {{ $errors->first() }}
-            </div>
-        @endif
+        @include('admin.feedback', ['hasFiles' => true])
 
         {{-- Динамический action и метод --}}
-        <form class="panel" method="POST" enctype="multipart/form-data"
-              action="{{ isset($reward) ? "/admin/rewards/$reward->id" : '/admin/rewards' }}">
+        <form data-editor class="panel" method="POST" enctype="multipart/form-data"
+              action="{{ isset($reward) ? "/admin/rewards/$reward->id/edit" : '/admin/rewards' }}">
             @csrf
             @if(isset($reward))
                 @method('PATCH')
@@ -46,19 +41,19 @@
 
             <div class="f">
                 <div class="full">
-                    <label for="ti">Название награды</label>
+                    <label for="ti">Название награды *</label>
                     <input id="ti" name="name" value="{{ old('name', $reward->name ?? '') }}" required>
                 </div>
                 <div>
-                    <label for="y">Год</label>
+                    <label for="y">Год *</label>
                     <input id="y" type="number" name="year" value="{{ old('year', $reward->year ?? '') }}" required>
                 </div>
                 <div>
-                    <label for="o">Фестиваль / организация</label>
+                    <label for="o">Фестиваль или организация *</label>
                     <input id="o" name="festival_name" value="{{ old('festival_name', $reward->festival_name ?? '') }}" required>
                 </div>
                 <div class="full">
-                    <label for="u">Файл диплома / сертификата <small>(изображение или PDF)</small></label>
+                    <label for="u">Диплом или сертификат {{ isset($reward) ? '' : '*' }} <small>JPG, PNG или PDF до 10 МБ</small></label>
                     <input id="u" type="file" name="url" accept=".jpeg,.png,.jpg,.pdf" {{ isset($reward) ? '' : 'required' }}>
 
                     @isset($reward->url)
@@ -82,7 +77,9 @@
                 </div>
             </div>
 
-            <button class="btn" type="submit">Сохранить награду</button>
+            <div class="save-bar">
+                <button class="btn" type="submit">Сохранить награду</button>
+            </div>
         </form>
     </main>
 </div>

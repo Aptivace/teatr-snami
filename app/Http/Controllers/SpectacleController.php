@@ -7,7 +7,6 @@ use App\Models\Spectacle;
 use App\Models\SpectaclesMember;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class SpectacleController extends Controller
 {
@@ -42,55 +41,34 @@ class SpectacleController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name' => 'required|string',
+            'name' => 'required|string|max:255',
             'desc' => 'required|string',
             'short_desc' => 'nullable|string',
-            'age' => 'required|integer',
-            'genre' => 'required|string',
-            'duration' => 'required|integer',
+            'age' => 'required|integer|min:0|max:2147483647',
+            'genre' => 'required|string|max:255',
+            'duration' => 'required|integer|min:1|max:2147483647',
             'images' => 'required|array|min:1',
             'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:5120',
             'members' => 'required|array|min:1',
             'members.*' => 'integer|exists:members,id',
-            'director' => 'required|string',
+            'director' => 'required|string|max:255',
         ]);
 
-        // Массив для путей к картинкам, которые мы сохраним в базу
         $imagePaths = [];
-
-        // Проверяем, есть ли файлы в запросе
-        if ($request->hasFile('images')) {
-            foreach ($request->file('images') as $image) {
-                // 1. Генерируем уникальный UUID для имени файла
-                $uuid = Str::uuid();
-
-                // 2. Получаем оригинальное расширение файла (например, jpg, png)
-                $extension = $image->getClientOriginalExtension();
-
-                // 3. Собираем новое имя: uuid + расширение (например, "a1b2c3d4-....jpg")
-                $filename = "{$uuid}.{$extension}";
-
-                // 4. Сохраняем в storage/app/public/uploads (или другую папку)
-                // Метод storeAs возвращает относительный путь файла внутри диска
-                $path = $image->storeAs('uploads', $filename, 'public');
-
-                // 5. Записываем путь в массив
-                $imagePaths[] = $path;
-            }
+        foreach ($request->file('images') as $index => $image) {
+            $imagePaths[] = $this->storeUpload($image, 'uploads', "images.$index");
         }
 
-        // Сохраняем данные в БД (предположим, у тебя есть модель)
-        // Вариант 1: Если у тебя JSON поле в таблице (например, массив путей)
-         $newSpectacle = Spectacle::query()->create([
-             'name' => $data['name'],
-             'desc' => $data['desc'],
-             'short_desc' => $data['short_desc'],
-             'age' => $data['age'],
-             'director' => $data['director'],
-             'genre' => $data['genre'],
-             'duration' => $data['duration'],
-             'images' => $imagePaths, // Laravel автоматически сериализует в JSON, если указан $casts
-         ])->refresh();
+        $newSpectacle = Spectacle::query()->create([
+            'name' => $data['name'],
+            'desc' => $data['desc'],
+            'short_desc' => $data['short_desc'] ?? null,
+            'age' => $data['age'],
+            'director' => $data['director'],
+            'genre' => $data['genre'],
+            'duration' => $data['duration'],
+            'images' => $imagePaths, // Laravel автоматически сериализует в JSON, если указан $casts
+        ])->refresh();
 
         foreach ($data['members'] as $member) {
             SpectaclesMember::create([
@@ -99,7 +77,7 @@ class SpectacleController extends Controller
             ]);
         }
 
-        return redirect()->back()->with('success', 'Спектакль создан!');
+        return $this->adminSaved('/admin/spectacles', "Спектакль создан · {$data['name']}");
     }
 
     /**
@@ -133,18 +111,16 @@ class SpectacleController extends Controller
             'name' => 'required|string|max:255',
             'desc' => 'required|string',
             'short_desc' => 'nullable|string',
-            'age' => 'required|integer',
-            'director' => 'required|string',
-            'genre' => 'required|string',
-            'duration' => 'required|integer',
+            'age' => 'required|integer|min:0|max:2147483647',
+            'director' => 'required|string|max:255',
+            'genre' => 'required|string|max:255',
+            'duration' => 'required|integer|min:1|max:2147483647',
             'images' => 'nullable|array',
             'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg|max:5120',
             'order' => 'required|array|min:1',   // итоговый порядок: old:<путь> / new:<индекс>
             'order.*' => 'string',
             'members' => 'required|array|min:1',
             'members.*' => 'integer|exists:members,id',
-        ], [
-            'order.required' => 'Должна остаться хотя бы одна фотография.',
         ]);
 
         $currentImages = $spectacle->images ?? [];
@@ -162,19 +138,13 @@ class SpectacleController extends Controller
                 $i = (int) substr($token, 4);
                 if (isset($newFiles[$i])) {
                     $image = $newFiles[$i];
-                    $filename = Str::uuid() . '.' . $image->getClientOriginalExtension();
-                    $finalImages[] = $image->storeAs('uploads', $filename, 'public');
+                    $finalImages[] = $this->storeUpload($image, 'uploads', "images.$i");
                 }
             }
         }
 
         if (empty($finalImages)) {
-            return back()->withErrors(['order' => 'Должна остаться хотя бы одна фотография.'])->withInput();
-        }
-
-        // удаляем с диска те старые, которых нет в итоговом списке
-        foreach (array_diff($currentImages, $finalImages) as $removed) {
-            Storage::disk('public')->delete($removed);
+            throw \Illuminate\Validation\ValidationException::withMessages(['order' => 'Оставьте хотя бы одно изображение спектакля.']);
         }
 
         $spectacle->update([
@@ -188,10 +158,14 @@ class SpectacleController extends Controller
             'images' => $finalImages,
         ]);
 
-        // раньше состав при редактировании не обновлялся
         $spectacle->members()->sync($validated['members']);
 
-        return back()->with('success', 'Запись успешно обновлена!');
+        // удаляем с диска те старые, которых нет в итоговом списке
+        foreach (array_diff($currentImages, $finalImages) as $removed) {
+            Storage::disk('public')->delete($removed);
+        }
+
+        return $this->adminSaved('/admin/spectacles', "Спектакль обновлён · {$validated['name']}");
     }
 
     /**
@@ -211,6 +185,6 @@ class SpectacleController extends Controller
         // 2. Удаляем саму запись из базы данных
         $spectacle->delete();
 
-        return back()->with('success', 'Запись и все её файлы успешно удалены!');
+        return back()->with('success', 'Спектакль удалён');
     }
 }

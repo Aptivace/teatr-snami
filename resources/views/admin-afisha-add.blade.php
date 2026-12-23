@@ -40,17 +40,9 @@
             <a class="btn g" href="/admin">К списку</a>
         </div>
 
-        @if ($errors->any())
-            <div style="padding: 10px; background: #f8d7da; color: #721c24; margin-bottom: 20px; border-radius: 4px;">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+        @include('admin.feedback', ['hasFiles' => false])
 
-        <form class="panel" method="POST" action="{{ isset($afisha) ? "/admin/afishes/$afisha->id/edit" : "/admin/afishes" }}">
+        <form data-editor class="panel" method="POST" action="{{ isset($afisha) ? "/admin/afishes/$afisha->id/edit" : "/admin/afishes" }}">
             @csrf
             @if(isset($afisha))
                 @method('PATCH')
@@ -59,6 +51,9 @@
             <div class="f">
                 <div class="full">
                     <label for="play">Спектакль *</label>
+                    @if($spectacles->isEmpty())
+                        <p>Сначала <a href="/admin/spectacles/create">добавьте спектакль</a>, чтобы назначить показ.</p>
+                    @endif
                     <select id="play" name="spectacle_id" required>
                         <option value="">Выберите спектакль</option>
                         @foreach($spectacles as $spectacle)
@@ -77,15 +72,15 @@
                     <input id="t" type="time" name="time" value="{{ $timeValue }}" required>
                 </div>
                 <div>
-                    <label for="v">Площадка (театр "Три ступени") *</label>
+                    <label for="v">Площадка *</label>
                     <input id="v" name="address" value="{{ old('address', $afisha->address ?? '') }}" required>
                 </div>
                 <div>
-                    <label for="pr">Цена, ₽  (пример: 1200)*</label>
+                    <label for="pr">Цена, ₽ *</label>
                     <input id="pr" type="number" min="0" name="price" value="{{ old('price', $afisha->price ?? '') }}" required>
                 </div>
                 <div>
-                    <label for="city">Город (адрес) *</label>
+                    <label for="city">Город *</label>
                     <input id="city" name="city" value="{{ old('city', $afisha->city ?? '') }}" required>
                 </div>
                 <div>
@@ -99,14 +94,17 @@
                 </div>
                 <div>
                     <label for="ticket_url">Ссылка на покупку билета *</label>
-                    <input type="text" name="ticket_url" id="ticket_url" required value="{{ old('ticket_url', $afisha->ticket_url ?? '') }}">
+                    <input type="url" placeholder="https://" name="ticket_url" id="ticket_url" required value="{{ old('ticket_url', $afisha->ticket_url ?? '') }}">
                 </div>
                 <div class="full">
-                    <label for="ds">Описание показа (дополнительная информация)</label>
-                    <textarea id="ds" name="desc">{{ old('desc', $afisha->desc ?? '') }}</textarea>
+                    <label for="ds">Описание показа</label>
+                    <textarea id="ds" name="desc" aria-describedby="desc-count">{{ old('desc', $afisha->desc ?? '') }}</textarea>
+                    <small id="desc-count" class="counter">До 255 символов</small>
                 </div>
             </div>
-            <button class="btn" type="submit">Сохранить афишу</button>
+            <div class="save-bar">
+                <button class="btn" type="submit">Сохранить афишу</button>
+            </div>
         </form>
     </main>
 </div>

@@ -44,6 +44,8 @@
             </div>
         </div>
 
+        @include('admin.feedback')
+
         <div class="tw">
             <table>
                 <thead>

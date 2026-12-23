@@ -29,19 +29,10 @@
             <a class="btn g" href="/admin/spectacles">К списку</a>
         </div>
 
-        {{-- Вывод ошибок валидации --}}
-        @if ($errors->any())
-            <div style="padding: 10px; background: #f8d7da; color: #721c24; margin-bottom: 20px; border-radius: 4px;">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+        @include('admin.feedback', ['hasFiles' => true])
 
         {{-- Динамический action и метод (POST для создания, PATCH для обновления) --}}
-        <form class="panel" method="POST" enctype="multipart/form-data"
+        <form data-editor class="panel" method="POST" enctype="multipart/form-data"
               action="{{ isset($spectacle) ? "/admin/spectacles/{$spectacle->id}/edit" : '/admin/spectacles' }}">
             @csrf
             @if(isset($spectacle))
@@ -59,20 +50,20 @@
                 </div>
                 <div>
                     <label for="di">Режиссёр *</label>
-                    <input id="di" name="director" value="{{ old('director', $spectacle->director ?? '') }}">
+                    <input id="di" name="director" required value="{{ old('director', $spectacle->director ?? '') }}">
                 </div>
                 <div>
                     <label for="du">Длительность, мин *</label>
                     <input id="du" type="number" min="1" name="duration" value="{{ old('duration', $spectacle->duration ?? '') }}" required>
                 </div>
                 <div>
-                    <label for="ag">Возраст (число, например 16) *</label>
-                    <input id="ag" name="age" value="{{ old('age', $spectacle->age ?? '') }}" required>
+                    <label for="ag">Возраст, лет *</label>
+                    <input id="ag" name="age" inputmode="numeric" placeholder="Например, 16" value="{{ old('age', $spectacle->age ?? '') }}" required>
                 </div>
                 <div>
                     <label for="im">Изображения {{ isset($spectacle) ? '' : '*' }}
-                        <small>(первое — главное, порядок можно менять)</small></label>
-                    <input id="im" type="file" name="images[]" accept="image/*" multiple
+                        <small>JPG, PNG или GIF до 5 МБ каждое. Первое — постер, второе — обложка в репертуаре.</small></label>
+                    <input id="im" type="file" name="images[]" accept="image/jpeg,image/png,image/gif" multiple
                         {{ isset($spectacle) ? '' : 'required' }}>
                 </div>
                 <div class="full">
@@ -83,7 +74,7 @@
                     <label for="ds">Описание *</label>
                     <textarea id="ds" name="desc" rows="10" required>{{ old('desc', $spectacle->desc ?? '') }}</textarea>
                     <small style="display:block;margin:-10px 0 18px">
-                        Пустая строка — новый абзац. Стихи: каждую строку начинай со знака «&gt;»,
+                        Пустая строка — новый абзац. Стихи: каждую строку начинайте со знака «&gt;»,
                         строка с одним «&gt;» — пропуск между строфами.
                     </small>
                 </div>
@@ -92,12 +83,15 @@
                     <textarea id="sds" name="short_desc" rows="5">{{ old('short_desc', $spectacle->short_desc ?? '') }}</textarea>
                 </div>
                 @php
-                    $selectedIds = collect(old('members', isset($spectacle) ? $spectacle->members->pluck('id')->all() : []))
+                    $selectedIds = collect(old('members', !$errors->any() && isset($spectacle) ? $spectacle->members->pluck('id')->all() : []))
                         ->map(fn ($id) => (int) $id)->all();
                 @endphp
 
                 <div class="full">
-                    <label>В ролях</label>
+                    <label for="pick-search">В ролях *</label>
+                    @if($members->isEmpty())
+                        <p>Сначала <a href="/admin/members/create" target="_blank" rel="noopener">добавьте участника</a>, затем обновите страницу.</p>
+                    @endif
                     <div class="pick">
                         <div class="pick-col">
                             <div class="pick-h">Все актёры</div>
@@ -136,7 +130,9 @@
                     </div>
                 </div>
             </div>
-            <button class="btn" type="submit">Сохранить спектакль</button>
+            <div class="save-bar">
+                <button class="btn" type="submit">Сохранить спектакль</button>
+            </div>
         </form>
     </main>
 </div>

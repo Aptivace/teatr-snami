@@ -27,11 +27,7 @@
     <main>
         <div class="top"><h1>Афиши</h1><a class="btn" href="/admin/afishes/create">Добавить афишу</a></div>
 
-        @if(session('success'))
-            <div style="padding: 10px; background: #d4edda; color: #155724; margin-bottom: 20px; border-radius: 4px;">
-                {{ session('success') }}
-            </div>
-        @endif
+        @include('admin.feedback')
 
         <div class="tw">
             <table>
@@ -52,7 +48,7 @@
                             @if($afisha->status === 'active')
                                 <span class="b ok">Опубликована</span>
                             @else
-                                <span class="b" style="background: #e2e8f0; color: #475569;">{{ $afisha->status }}</span>
+                                <span class="b" style="background: #e2e8f0; color: #475569;">{{ ['pending' => 'Черновик', 'cancelled' => 'Отменена', 'completed' => 'Завершена'][$afisha->status] ?? 'Неизвестный статус' }}</span>
                             @endif
                         </td>
                         <td>

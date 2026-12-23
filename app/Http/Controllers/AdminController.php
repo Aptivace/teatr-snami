@@ -41,7 +41,7 @@ class AdminController extends Controller
         if (Auth::validate($credentials)) {
             $user = User::where('email', $credentials['email'])->first();
 
-            // 2FA включена: полноценно не логиним, ждём код
+            // Двухфакторная аутентификация включена: полноценно не логиним, ждём код
             if ($user->two_factor_confirmed_at) {
                 $request->session()->regenerate();
                 $request->session()->put('2fa', [
@@ -72,7 +72,7 @@ class AdminController extends Controller
 
         if (!$pending || $pending['expires'] < now()->timestamp) {
             $request->session()->forget('2fa');
-            return redirect('/admin')->withErrors(['email' => 'Сессия истекла, войди заново']);
+            return redirect('/admin')->withErrors(['email' => 'Сеанс завершён. Войдите заново.']);
         }
 
         $request->validate(['code' => 'required|digits:6']);
@@ -127,7 +127,7 @@ class AdminController extends Controller
 
         $request->session()->forget('2fa_setup_secret');
 
-        return redirect('/admin')->with('success', '2FA включена');
+        return redirect('/admin')->with('success', 'Двухфакторная аутентификация включена');
     }
 
     public function logout()

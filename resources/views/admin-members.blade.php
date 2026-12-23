@@ -30,11 +30,7 @@
         </div>
 
         {{-- Уведомление об успешном действии --}}
-        @if(session('success'))
-            <div style="padding: 10px; background: #d4edda; color: #155724; margin-bottom: 20px; border-radius: 4px;">
-                {{ session('success') }}
-            </div>
-        @endif
+        @include('admin.feedback')
 
         <div class="tw">
             <table>

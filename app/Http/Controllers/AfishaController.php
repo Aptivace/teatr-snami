@@ -56,16 +56,16 @@ class AfishaController extends Controller
             'city' => 'required|string|max:255',
             'address' => 'required|string|max:255',
             'date' => 'required|date',
-            'time' => 'required|string|max:50', // Например: "19:00"
-            'price' => 'required|integer|min:0',
-            'desc' => 'nullable|string',
-            'ticket_url' => 'required|string|max:255',
+            'time' => 'required|date_format:H:i', // Например: "19:00"
+            'price' => 'required|integer|min:0|max:2147483647',
+            'desc' => 'nullable|string|max:255',
+            'ticket_url' => 'required|string|max:255|url:http,https',
             'status' => 'required|string|in:pending,active,cancelled,completed', // Ограничиваем допустимые статусы
         ]);
 
         Afisha::create($validated);
 
-        return back()->with('success', 'Афиша успешно создана!');
+        return $this->adminSaved('/admin', "Афиша создана · {$validated['address']}");
     }
 
     /**
@@ -103,16 +103,16 @@ class AfishaController extends Controller
             'city' => 'required|string|max:255',
             'address' => 'required|string|max:255',
             'date' => 'required|date',
-            'time' => 'required|string|max:50',
-            'price' => 'required|integer|min:0',
-            'desc' => 'nullable|string',
-            'ticket_url' => 'required|string',
+            'time' => 'required|date_format:H:i',
+            'price' => 'required|integer|min:0|max:2147483647',
+            'desc' => 'nullable|string|max:255',
+            'ticket_url' => 'required|string|max:255|url:http,https',
             'status' => 'required|string|in:pending,active,cancelled,completed',
         ]);
 
         $afisha->update($validated);
 
-        return back()->with('success', 'Афиша успешно обновлена!');
+        return $this->adminSaved('/admin', "Афиша обновлена · {$validated['address']}");
     }
 
     /**
@@ -122,6 +122,6 @@ class AfishaController extends Controller
     {
         $afisha->delete();
 
-        return back()->with('success', 'Афиша успешно удалена!');
+        return back()->with('success', 'Афиша удалена');
     }
 }

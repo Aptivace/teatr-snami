@@ -6,7 +6,6 @@ use App\Models\Reward;
 use App\Models\Spectacle;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class RewardController extends Controller
 {
@@ -49,17 +48,7 @@ class RewardController extends Controller
             'spectacle_id' => 'nullable|exists:spectacles,id',
         ]);
 
-        $filePath = null;
-
-        if ($request->hasFile('url')) {
-            $file = $request->file('url');
-            $uuid = Str::uuid();
-            $extension = $file->getClientOriginalExtension();
-            $filename = "{$uuid}.{$extension}";
-
-            // Сохраняем в storage/app/public/rewards
-            $filePath = $file->storeAs('rewards', $filename, 'public');
-        }
+        $filePath = $this->storeUpload($request->file('url'), 'rewards', 'url');
 
         Reward::create([
             'name' => $validated['name'],
@@ -69,7 +58,7 @@ class RewardController extends Controller
             'spectacle_id' => $validated['spectacle_id'] ?? null,
         ]);
 
-        return redirect('/admin/rewards')->with('success', 'Награда успешно добавлена!');
+        return $this->adminSaved('/admin/rewards', "Награда добавлена · {$validated['name']}");
     }
 
     /**
@@ -103,22 +92,10 @@ class RewardController extends Controller
             'spectacle_id' => 'nullable|exists:spectacles,id',
         ]);
 
-        $filePath = $reward->url; // Оставляем старый путь по умолчанию
-
-        if ($request->hasFile('url')) {
-            // Удаляем старый файл, если он был
-            if ($reward->url && Storage::disk('public')->exists($reward->url)) {
-                Storage::disk('public')->delete($reward->url);
-            }
-
-            // Загружаем новый
-            $file = $request->file('url');
-            $uuid = Str::uuid();
-            $extension = $file->getClientOriginalExtension();
-            $filename = "{$uuid}.{$extension}";
-
-            $filePath = $file->storeAs('rewards', $filename, 'public');
-        }
+        $previous = $reward->url;
+        $filePath = $request->hasFile('url')
+            ? $this->storeUpload($request->file('url'), 'rewards', 'url')
+            : $previous;
 
         $reward->update([
             'name' => $validated['name'],
@@ -128,7 +105,11 @@ class RewardController extends Controller
             'spectacle_id' => $validated['spectacle_id'] ?? null,
         ]);
 
-        return redirect('/admin/rewards')->with('success', 'Награда успешно обновлена!');
+        if ($previous && $previous !== $filePath) {
+            Storage::disk('public')->delete($previous);
+        }
+
+        return $this->adminSaved('/admin/rewards', "Награда обновлена · {$validated['name']}");
     }
 
     /**
@@ -138,6 +119,6 @@ class RewardController extends Controller
     {
         $reward->delete();
 
-        return redirect('/admin/rewards')->with('success', 'Награда успешно удалена!');
+        return redirect('/admin/rewards')->with('success', 'Награда удалена');
     }
 }

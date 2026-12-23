@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Member;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class MemberController extends Controller
 {
@@ -43,22 +42,10 @@ class MemberController extends Controller
             'role' => 'required|string|max:255',
             'desc' => 'nullable|string',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120', // Одиночная картинка обязательна при создании
-        ]);
+        ], ['name.required' => 'Укажите имя и фамилию участника.', 'name.max' => 'Сократите имя и фамилию до 255 символов.']);
 
-        $imagePath = null;
+        $imagePath = $this->storeUpload($request->file('image'), 'members', 'image');
 
-        // Обработка загрузки файла
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $uuid = Str::uuid();
-            $extension = $file->getClientOriginalExtension();
-            $filename = "{$uuid}.{$extension}";
-
-            // Сохраняем в storage/app/public/members
-            $imagePath = $file->storeAs('members', $filename, 'public');
-        }
-
-        // Создаем запись в базе данных
         Member::create([
             'name' => $validated['name'],
             'role' => $validated['role'],
@@ -66,7 +53,7 @@ class MemberController extends Controller
             'image' => $imagePath,
         ]);
 
-        return back()->with('success', 'Участник успешно добавлен!');
+        return $this->adminSaved('/admin/members', "Участник добавлен · {$validated['name']}");
     }
 
 
@@ -100,27 +87,13 @@ class MemberController extends Controller
             'role' => 'required|string|max:255',
             'desc' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120', // При обновлении картинка опциональна
-        ]);
+        ], ['name.required' => 'Укажите имя и фамилию участника.', 'name.max' => 'Сократите имя и фамилию до 255 символов.']);
 
-        $imagePath = $member->image; // По умолчанию оставляем старую картинку
+        $previous = $member->image;
+        $imagePath = $request->hasFile('image')
+            ? $this->storeUpload($request->file('image'), 'members', 'image')
+            : $previous;
 
-        // Если загружена новая картинка
-        if ($request->hasFile('image')) {
-            // 1. Удаляем старую картинку с диска, если она существовала
-            if ($member->image && Storage::disk('public')->exists($member->image)) {
-                Storage::disk('public')->delete($member->image);
-            }
-
-            // 2. Сохраняем новую
-            $file = $request->file('image');
-            $uuid = Str::uuid();
-            $extension = $file->getClientOriginalExtension();
-            $filename = "{$uuid}.{$extension}";
-
-            $imagePath = $file->storeAs('members', $filename, 'public');
-        }
-
-        // Обновляем запись
         $member->update([
             'name' => $validated['name'],
             'role' => $validated['role'],
@@ -128,7 +101,11 @@ class MemberController extends Controller
             'image' => $imagePath,
         ]);
 
-        return back()->with('success', 'Данные участника обновлены!');
+        if ($previous && $previous !== $imagePath) {
+            Storage::disk('public')->delete($previous);
+        }
+
+        return $this->adminSaved('/admin/members', "Данные участника обновлены · {$validated['name']}");
     }
 
     /**
@@ -144,6 +121,6 @@ class MemberController extends Controller
         // Удаляем саму запись из базы
         $member->delete();
 
-        return back()->with('success', 'Участник успешно удален!');
+        return back()->with('success', 'Участник удалён');
     }
 }

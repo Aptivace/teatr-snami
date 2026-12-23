@@ -90,7 +90,7 @@ class ReviewsController extends Controller
 
         ]);
         $reviews->update(['status' => $data['status']]);
-        return redirect('/admin/reviews')->with('success', 'Статус отзыва обновлен!');
+        return redirect('/admin/reviews')->with('success', 'Статус отзыва обновлён');
     }
 
     /**
