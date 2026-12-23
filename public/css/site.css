@@ -187,7 +187,7 @@ main > .sec:first-child { border: 0 }
 .facts { display: grid; grid-template-columns: repeat(2,1fr); column-gap: 16px }
 .facts div { padding-block: 12px }
 .desc { margin-block: 24px; font-size: 18px }
-.desc p + p { margin-top: 16px }
+.desc p { margin: 0 0 .8em; text-indent: 1.5em; text-align: justify }
 .poem { margin: 24px 0; padding-left: 20px; border-left: 2px solid var(--muted) }
 figure p { font: 24px/1.42 Georgia,serif; white-space: pre-line }
 figure p::before { content: '«'; color: var(--muted) }
