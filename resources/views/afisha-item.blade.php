@@ -26,13 +26,12 @@
                     {{ App\Support\Text::rich($afisha->desc ?? $afisha->spectacle->desc) }}
                 </div>
                 <div class="acts">
-                    @if($afisha->ticket_url)
+                    @if($afisha->status === 'active' && $afisha->ticket_url)
                         <a class="btn" href="{{ $afisha->ticket_url }}" target="_blank">Купить билет</a>
                     @endif
                     @if($afisha->spectacle)
                         <a class="ghost" href="{{ "/repertuar/{$afisha->spectacle->id}" }}">О спектакле</a>
                     @endif
-                    <button class="print-show ghost" type="button">Печать афиши</button>
                 </div>
             </div>
         </div>

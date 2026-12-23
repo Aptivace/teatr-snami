@@ -53,8 +53,6 @@ window.addEventListener('storage', event => {
     if (event.key === 'snami-theme' || event.key === null) syncTheme(event.newValue);
 });
 
-document.querySelector('.print-show')?.addEventListener('click', () => window.print());
-
 const stage = document.querySelector('.overture');
 if (stage) {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
